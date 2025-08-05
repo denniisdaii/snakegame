@@ -8,8 +8,7 @@ RIGHT = 0
 class Snake:
     def __init__(self):
         self.segments = []
-        self.create_snake()
-        self.head = self.segments[0]
+        self.reset()
         
     def create_snake(self):
         for pos in STARTING_POS:
@@ -50,4 +49,12 @@ class Snake:
         self.segments.append(new_segment)    
 
     def extend(self):
-        self.add_segment(self.segments[-1].position())  
+        self.add_segment(self.segments[-1].position())
+        
+    def reset(self):
+        self.segments.clear()
+        self.create_snake()
+        self.head = self.segments[0]        
+    def clear(self):
+        for i in range(len(self.segments)):
+            self.segments[i].reset()
